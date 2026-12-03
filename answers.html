@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tra cứu toàn bộ 103 đáp án — History Pop Quiz 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body data-page="answers">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">📜</span>
+        <span>
+          History Pop Quiz 12
+          <span class="brand-sub">Tra cứu đáp án chuẩn SGK 2018</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="quiz.html" class="nav-link">Làm bài</a>
+        <a href="answers.html" class="nav-link active">Tra cứu đáp án</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="btn-print-answers" class="btn btn-solid btn-sm">🖨️ In đáp án</button>
+        <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>
+          <span class="theme-icon" aria-hidden="true">☀️</span>
+          <span class="theme-label">Sáng</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 24px; padding-bottom: 48px;">
+    <div class="print-only-header">
+      <h1 style="margin: 0; font-size: 16pt;">ĐÁP ÁN ĐỀ CƯƠNG ÔN TẬP LỊCH SỬ 12 — HỌC KỲ 1 (2026–2027)</h1>
+      <p style="margin: 4pt 0 0; font-size: 10pt;">90 câu Trắc nghiệm 4 lựa chọn &amp; 13 câu Trắc nghiệm Đúng/Sai (theo chương trình GDPT 2018)</p>
+    </div>
+
+    <!-- Tiêu đề & Thanh tìm kiếm -->
+    <section class="card no-print" style="margin-bottom: 20px;">
+      <div class="section-header" style="margin-bottom: 12px;">
+        <div>
+          <h1 class="section-title" style="font-size: 1.45rem;">📖 Toàn bộ 103 câu hỏi &amp; đáp án chi tiết</h1>
+          <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--text-secondary);">
+            Hiển thị theo đúng thứ tự gốc của Đề cương ôn tập Lịch sử 12 (Học kỳ 1, năm học 2026–2027).
+          </p>
+        </div>
+        <span class="badge badge-teal" id="answers-match-badge">103 / 103 câu</span>
+      </div>
+
+      <div class="setup-grid" style="grid-template-columns: 1.4fr 1fr; gap: 12px;">
+        <div>
+          <label for="answers-search" class="sr-only">Tìm kiếm theo từ khóa</label>
+          <input type="search" id="answers-search" class="input" placeholder="🔍 Tìm theo từ khóa (VD: Liên hợp quốc, I-an-ta, ASEAN, Vị Xuyên, 1945)..." />
+        </div>
+        <div class="tabs" role="tablist" aria-label="Lọc phần đáp án">
+          <button type="button" class="tab-btn active" data-ans-tab="all">Tất cả (103)</button>
+          <button type="button" class="tab-btn" data-ans-tab="mc">Phần I – TN (90)</button>
+          <button type="button" class="tab-btn" data-ans-tab="tf">Phần II – Đ/S (13)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bảng đáp án rút gọn dạng lưới -->
+    <section class="card" style="margin-bottom: 24px;">
+      <div class="section-header" style="margin-bottom: 12px;">
+        <h2 class="section-title">⚡ Bảng đáp án rút gọn (bấm vào ô để nhảy tới câu)</h2>
+        <button type="button" id="btn-toggle-compact" class="btn btn-outline btn-sm no-print">Thu gọn bảng ▲</button>
+      </div>
+
+      <div id="compact-grid-container">
+        <h3 style="font-size: 0.92rem; color: var(--accent); margin: 0 0 8px;">Phần I – Trắc nghiệm (90 câu)</h3>
+        <div id="compact-mc-grid" class="compact-grid" style="margin-bottom: 16px;"></div>
+
+        <h3 style="font-size: 0.92rem; color: var(--accent); margin: 0 0 8px;">Phần II – Đúng/Sai (13 câu)</h3>
+        <div id="compact-tf-grid" class="compact-tf-grid"></div>
+      </div>
+    </section>
+
+    <!-- Phần I: 90 câu Trắc nghiệm -->
+    <section id="answers-mc-section" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Phần I – Trắc nghiệm 4 đáp án (Câu 1 → Câu 90)</h2>
+      </div>
+      <div id="answers-mc-list" class="question-list"></div>
+    </section>
+
+    <!-- Phần II: 13 câu Đúng/Sai -->
+    <section id="answers-tf-section" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Phần II – Trắc nghiệm Đúng / Sai (Câu 1 → Câu 13)</h2>
+      </div>
+      <div id="answers-tf-list" class="question-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      History Pop Quiz 12th Grade • Đáp án tham khảo chuẩn SGK Lịch sử 12 (GDPT 2018).
+    </div>
+  </footer>
+
+  <script src="data/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History Pop Quiz 12 — Ôn tập Lịch sử 12 HK1 (PTNK 2026–2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body data-page="home">
+  <!-- Navbar dính trên cùng -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand" aria-label="Trang chủ History Pop Quiz 12">
+        <span class="brand-mark" aria-hidden="true">📜</span>
+        <span>
+          History Pop Quiz 12
+          <span class="brand-sub">Đề cương PTNK • HK1 2026–2027</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-link active">Trang chủ</a>
+        <a href="quiz.html" class="nav-link">Làm bài</a>
+        <a href="answers.html" class="nav-link">Tra cứu đáp án</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>
+          <span class="theme-icon" aria-hidden="true">☀️</span>
+          <span class="theme-label">Sáng</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero kiểu TanStack -->
+    <section class="hero">
+      <div class="hero-eyebrow">⚡ SGK Lịch sử 12 (GDPT 2018) • 100% Static • Miễn phí</div>
+      <h1 class="hero-title">Chinh phục Lịch sử 12 – Học kỳ 1</h1>
+      <p class="hero-desc">
+        Luyện tập trọn vẹn <strong>103 câu hỏi nguyên văn</strong> từ Đề cương ôn tập Lịch sử 12 PTNK (2026–2027) với trải nghiệm thi thử chuẩn <strong>THPT 2025</strong> và game đối kháng kiểu <strong>Blooket</strong>.
+      </p>
+      <div class="hero-cta">
+        <a href="#modes-section" class="btn btn-solid btn-lg">🎮 Chọn chế độ chơi ngay</a>
+        <a href="answers.html" class="btn btn-outline btn-lg">📖 Tra cứu 103 đáp án</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>90 câu</strong> Trắc nghiệm (0,25 đ/câu)</div>
+        <div class="stat-pill"><strong>13 câu</strong> Đúng/Sai (52 nhận định)</div>
+        <div class="stat-pill"><strong>5 chế độ</strong> Classic • Gold Quest • Survival • Luyện tập • Thi thử</div>
+      </div>
+    </section>
+
+    <!-- Banner khôi phục tiến độ nếu có -->
+    <section id="resume-banner" class="section hidden" aria-live="polite">
+      <div class="alert alert-info">
+        <div>
+          <strong>📌 Bạn có một bài làm đang dở dang!</strong>
+          <p id="resume-summary" style="margin: 4px 0 0; color: var(--text-secondary); font-size: 0.9rem;"></p>
+        </div>
+        <div class="toolbar-group">
+          <a href="quiz.html?resume=1" class="btn btn-solid btn-sm">Tiếp tục làm bài</a>
+          <button type="button" id="btn-clear-session" class="btn btn-outline btn-sm">Xóa bài cũ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thiết lập nhân vật Blook & Cấu hình đề -->
+    <section class="section">
+      <div class="setup-grid">
+        <!-- Cột trái: Tên & Chọn Blook -->
+        <div class="card">
+          <div class="section-header" style="margin-bottom: 12px;">
+            <h2 class="section-title">1. Chọn nhân vật (Blook)</h2>
+            <span class="badge badge-teal" id="selected-blook-badge">🦉 Cú Mèo Sử Gia</span>
+          </div>
+
+          <div class="field-group">
+            <label for="player-name" class="field-label">Tên người chơi (hiển thị trên Bảng xếp hạng)</label>
+            <input type="text" id="player-name" class="input" maxlength="28" placeholder="Nhập tên hoặc biệt danh của bạn..." value="Sử Gia 12" />
+          </div>
+
+          <div class="field-group" style="margin-bottom: 0;">
+            <span class="field-label">Chọn 1 avatar đồng hành:</span>
+            <div id="blook-grid" class="blook-grid" role="radiogroup" aria-label="Chọn nhân vật Blook"></div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Bộ câu hỏi, Seed, Đồng hồ -->
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom: 14px;">2. Cấu hình bộ đề & thời gian</h2>
+
+          <div class="field-group">
+            <span class="field-label">Bộ câu hỏi</span>
+            <div class="pill-group" id="set-selector" role="radiogroup" aria-label="Chọn bộ câu hỏi">
+              <button type="button" class="pill-btn active" data-set="both">Cả hai (90 TN + 13 Đ/S)</button>
+              <button type="button" class="pill-btn" data-set="mc">Chỉ Trắc nghiệm (90)</button>
+              <button type="button" class="pill-btn" data-set="tf">Chỉ Đúng/Sai (13)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="seed-input" class="field-label">Mã đề (Seed) — cùng mã đề sẽ ra đúng thứ tự trộn</label>
+            <div class="input-row">
+              <input type="text" id="seed-input" class="input" maxlength="24" placeholder="VD: SU12-A7K9" />
+              <button type="button" id="btn-new-seed" class="btn btn-outline">🎲 Đổi mã</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="game-time-select" class="field-label">Thời gian đếm ngược mỗi câu (chế độ Game Blooket)</label>
+            <select id="game-time-select" class="select">
+              <option value="10">10 giây / câu (Siêu tốc)</option>
+              <option value="15">15 giây / câu (Nhanh)</option>
+              <option value="20" selected>20 giây / câu (Mặc định)</option>
+              <option value="30">30 giây / câu (Thoải mái)</option>
+              <option value="45">45 giây / câu (Đọc kỹ tư liệu)</option>
+              <option value="0">Không giới hạn thời gian</option>
+            </select>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="exam-timer-select" class="field-label">Đồng hồ cho chế độ Luyện tập / Thi thử</label>
+            <select id="exam-timer-select" class="select">
+              <option value="up" selected>Bật — Đếm giờ làm bài (tăng dần)</option>
+              <option value="down50">Bật — Đếm ngược 50 phút</option>
+              <option value="off">Tắt đồng hồ</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Chế độ chơi & ôn tập -->
+    <section id="modes-section" class="section">
+      <div class="section-header">
+        <h2 class="section-title">3. Chọn chế độ chơi / ôn thi</h2>
+        <span class="badge">Bấm vào thẻ để bắt đầu ngay</span>
+      </div>
+
+      <div class="modes-grid">
+        <button type="button" class="mode-card" data-mode="classic">
+          <div class="mode-icon">⚡</div>
+          <div>
+            <h3 class="mode-title">Classic</h3>
+            <p class="mode-desc">Chơi 1 câu toàn màn hình kiểu Blooket. Trả lời càng nhanh, chuỗi 🔥 càng cao, điểm thưởng càng lớn!</p>
+          </div>
+          <span class="mode-cta">Chơi Classic →</span>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="gold">
+          <div class="mode-icon">🪙</div>
+          <div>
+            <h3 class="mode-title">Gold Quest</h3>
+            <p class="mode-desc">Trả lời đúng để mở 1 trong 3 rương báu ngẫu nhiên: nhặt vàng, nhân đôi x2/x3 hoặc gặp bẫy mất vàng!</p>
+          </div>
+          <span class="mode-cta">Săn kho báu →</span>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="survival">
+          <div class="mode-icon">❤️</div>
+          <div>
+            <h3 class="mode-title">Tower of Doom / Survival</h3>
+            <p class="mode-desc">Khởi đầu với 3 mạng ❤️❤️❤️. Mỗi câu sai hoặc hết giờ mất 1 mạng — thử thách bản lĩnh sinh tồn!</p>
+          </div>
+          <span class="mode-cta">Thử thách sinh tồn →</span>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="practice">
+          <div class="mode-icon">🧠</div>
+          <div>
+            <h3 class="mode-title">Luyện tập</h3>
+            <p class="mode-desc">Không áp lực thời gian. Chọn xong hiện ngay Đúng/Sai + giải thích SGK; hỗ trợ cả dạng Danh sách 2 Tab & Thẻ Blooket.</p>
+          </div>
+          <span class="mode-cta">Vào Luyện tập →</span>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="exam">
+          <div class="mode-icon">📝</div>
+          <div>
+            <h3 class="mode-title">Thi thử THPT 2025</h3>
+            <p class="mode-desc">Đề thi tách riêng Phần I (90 câu) & Phần II (13 câu Đ/S). Chấm điểm chuẩn tốt nghiệp THPT 2025 khi bấm Nộp bài.</p>
+          </div>
+          <span class="mode-cta">Bắt đầu Thi thử →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bảng xếp hạng cục bộ Top 10 -->
+    <section class="section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🏆 Bảng xếp hạng cục bộ (Top 10)</h2>
+            <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--text-secondary);">Lưu trữ trực tiếp trên trình duyệt (localStorage) theo từng chế độ.</p>
+          </div>
+          <div class="toolbar-group">
+            <div class="pill-group" id="lb-filter">
+              <button type="button" class="pill-btn active" data-lb-mode="all">Tất cả</button>
+              <button type="button" class="pill-btn" data-lb-mode="classic">Classic</button>
+              <button type="button" class="pill-btn" data-lb-mode="gold">Gold Quest</button>
+              <button type="button" class="pill-btn" data-lb-mode="survival">Survival</button>
+              <button type="button" class="pill-btn" data-lb-mode="exam">Thi thử</button>
+            </div>
+            <button type="button" id="btn-clear-lb" class="btn btn-ghost btn-sm">🗑️ Xóa BXH</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Người chơi</th>
+                <th>Chế độ</th>
+                <th>Điểm / Vàng</th>
+                <th>Chính xác</th>
+                <th>Chuỗi 🔥</th>
+                <th>Mã đề</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-secondary); padding: 24px;">
+                  Chưa có lượt chơi nào. Hãy chọn một chế độ ở trên để ghi danh!
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      History Pop Quiz 12th Grade • Dữ liệu nguyên văn từ Đề cương Lịch sử 12 PTNK HK1 (2026–2027) • Chạy thuần HTML/CSS/JS.
+    </div>
+  </footer>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="data/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

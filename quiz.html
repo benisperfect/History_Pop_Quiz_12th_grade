@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Làm bài & Game Blooket — History Pop Quiz 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body data-page="quiz">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navbar dính trên cùng -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">📜</span>
+        <span>
+          History Pop Quiz 12
+          <span class="brand-sub" id="quiz-mode-subtitle">Đang tải chế độ...</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="quiz.html" class="nav-link active">Làm bài</a>
+        <a href="answers.html" class="nav-link">Tra cứu đáp án</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="btn-sound-toggle" class="btn btn-outline btn-sm" aria-label="Bật hoặc tắt âm thanh">
+          🔊 Âm thanh
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>
+          <span class="theme-icon" aria-hidden="true">☀️</span>
+          <span class="theme-label">Sáng</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Thanh điều khiển đề thi (Mã đề, Trộn đề, Chuyển kiểu hiển thị, Đồng hồ, Nộp bài) -->
+    <section class="quiz-toolbar" aria-label="Thanh công cụ bài làm">
+      <div class="toolbar-group">
+        <span class="badge badge-teal" id="mode-badge">Chế độ</span>
+        <span class="seed-chip" title="Mã đề hiện tại">
+          Mã đề: <span id="seed-display">---</span>
+        </span>
+        <button type="button" id="btn-copy-seed" class="btn btn-ghost btn-sm" title="Sao chép mã đề">📋 Sao chép</button>
+        <button type="button" id="btn-reshuffle" class="btn btn-outline btn-sm">🔀 Trộn đề mới</button>
+      </div>
+
+      <div class="toolbar-group">
+        <div id="practice-view-switch" class="pill-group hidden" role="group" aria-label="Chuyển kiểu hiển thị luyện tập">
+          <button type="button" class="pill-btn active" data-view="list">📋 Danh sách</button>
+          <button type="button" class="pill-btn" data-view="game">🎮 Thẻ Blooket</button>
+        </div>
+
+        <div id="exam-timer-box" class="timer-chip hidden" aria-live="off">
+          ⏱️ <span id="exam-timer-text">00:00</span>
+        </div>
+
+        <button type="button" id="btn-submit-exam" class="btn btn-solid btn-sm hidden">
+          ✅ Nộp bài
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         KHUNG 1: GIAO DIỆN DANH SÁCH 2 MỤC (Luyện tập & Thi thử THPT 2025)
+         ================================================================ -->
+    <section id="list-mode-container" class="hidden">
+      <!-- Bảng kết quả sau khi nộp bài (Thi thử) -->
+      <div id="exam-result-panel" class="card podium-card hidden" style="margin-bottom: 20px;" aria-live="polite"></div>
+
+      <!-- Tabs 2 mục tách riêng + thanh tiến độ riêng -->
+      <div class="card" style="padding: 16px; margin-bottom: 20px;">
+        <div class="tabs" role="tablist" aria-label="Các phần của đề thi">
+          <button type="button" id="tab-mc" class="tab-btn active" role="tab" aria-selected="true" data-tab="mc">
+            Phần I – Trắc nghiệm (90 câu)
+          </button>
+          <button type="button" id="tab-tf" class="tab-btn" role="tab" aria-selected="false" data-tab="tf">
+            Phần II – Đúng/Sai (13 câu)
+          </button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px;">
+          <div id="progress-mc-wrap" class="progress-wrap">
+            <div class="progress-meta">
+              <span>Tiến độ Phần I (Trắc nghiệm)</span>
+              <span id="progress-mc-text">0 / 90</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-mc-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div id="progress-tf-wrap" class="progress-wrap">
+            <div class="progress-meta">
+              <span>Tiến độ Phần II (Đúng/Sai)</span>
+              <span id="progress-tf-text">0 / 13 câu (0 / 52 ý)</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-tf-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bộ lọc sau khi nộp hoặc khi luyện tập -->
+        <div id="list-filter-bar" class="toolbar-group" style="margin-top: 14px; justify-content: space-between;">
+          <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer;">
+            <input type="checkbox" id="chk-only-wrong" />
+            <span>🔍 Chỉ xem câu sai</span>
+          </label>
+          <span style="font-size: 0.82rem; color: var(--text-secondary);">
+            Phím tắt: <strong>A–D / 1–4</strong> chọn đáp án • <strong>← / →</strong> chuyển câu
+          </span>
+        </div>
+      </div>
+
+      <!-- Layout 2 cột: Danh sách câu hỏi + Sidebar điều hướng -->
+      <div class="exam-layout">
+        <div>
+          <div id="panel-mc" class="question-list" role="tabpanel" aria-labelledby="tab-mc"></div>
+          <div id="panel-tf" class="question-list hidden" role="tabpanel" aria-labelledby="tab-tf"></div>
+
+          <div style="display: flex; justify-content: space-between; margin-top: 20px; gap: 12px; flex-wrap: wrap;">
+            <button type="button" id="btn-switch-section" class="btn btn-outline">Chuyển sang Phần II →</button>
+            <button type="button" id="btn-scroll-top" class="btn btn-ghost">↑ Lên đầu trang</button>
+          </div>
+        </div>
+
+        <!-- Sidebar / Drawer bảng số câu -->
+        <aside id="exam-sidebar" class="card exam-sidebar" aria-label="Bảng điều hướng câu hỏi">
+          <div class="section-header" style="margin-bottom: 10px;">
+            <h2 class="section-title" style="font-size: 1rem;">Bảng câu hỏi</h2>
+            <button type="button" id="btn-close-drawer" class="btn btn-ghost btn-sm hidden" aria-label="Đóng bảng câu hỏi">✕</button>
+          </div>
+
+          <div id="sidebar-mc-section" style="margin-bottom: 14px;">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">
+              Phần I – Trắc nghiệm
+            </div>
+            <div id="nav-grid-mc" class="nav-grid"></div>
+          </div>
+
+          <div id="sidebar-tf-section">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">
+              Phần II – Đúng/Sai
+            </div>
+            <div id="nav-grid-tf" class="nav-grid"></div>
+          </div>
+
+          <div class="legend-list">
+            <span><span class="legend-dot" style="background: var(--bg-surface-2); border: 1px solid var(--border-strong);"></span>Chưa làm</span>
+            <span><span class="legend-dot" style="background: var(--accent-bg); border: 1px solid var(--accent);"></span>Đã làm</span>
+            <span><span class="legend-dot" style="background: var(--warn-bg); border: 1px solid var(--warn-border);"></span>Xem lại</span>
+            <span><span class="legend-dot" style="background: var(--correct-bg); border: 1px solid var(--correct-border);"></span>Đúng</span>
+            <span><span class="legend-dot" style="background: var(--wrong-bg); border: 1px solid var(--wrong-border);"></span>Sai</span>
+          </div>
+        </aside>
+      </div>
+
+      <div id="drawer-backdrop" class="drawer-backdrop"></div>
+      <button type="button" id="btn-open-drawer" class="btn btn-solid mobile-drawer-trigger">
+        📋 Bảng câu hỏi
+      </button>
+    </section>
+
+    <!-- ================================================================
+         KHUNG 2: GIAO DIỆN GAME KIỂU BLOOKET (Classic, Gold Quest, Survival, Practice Game)
+         ================================================================ -->
+    <section id="blooket-mode-container" class="blooket-stage hidden" aria-live="polite">
+      <!-- HUD thông số người chơi -->
+      <div class="game-hud">
+        <div class="hud-player">
+          <div id="hud-blook-avatar" class="blook-avatar" style="background: linear-gradient(135deg, #14b8a6, #0284c7);">🦉</div>
+          <div>
+            <div id="hud-player-name" style="font-weight: 800; font-size: 0.98rem;">Sử Gia 12</div>
+            <div id="hud-round-label" style="font-size: 0.78rem; color: var(--text-secondary);">Vòng 1: Trắc nghiệm</div>
+          </div>
+        </div>
+
+        <div class="hud-metrics">
+          <span class="hud-pill" id="hud-progress-pill">Câu 1 / 90</span>
+          <span class="hud-pill hud-pill-score" id="hud-score-pill">⭐ 0</span>
+          <span class="hud-pill hud-pill-streak" id="hud-streak-pill">🔥 x1 (0)</span>
+          <span class="hud-pill hud-pill-lives hidden" id="hud-lives-pill">❤️❤️❤️</span>
+          <span class="hud-pill" id="hud-timer-pill">⏳ 20s</span>
+          <button type="button" id="btn-toggle-fullscreen" class="btn btn-outline btn-sm" title="Mở rộng toàn màn hình">⛶ Toàn màn hình</button>
+          <button type="button" id="btn-finish-game-early" class="btn btn-ghost btn-sm">🏁 Kết thúc</button>
+        </div>
+      </div>
+
+      <!-- Thanh đếm ngược -->
+      <div class="game-timer-bar" id="game-timer-bar">
+        <div id="game-timer-fill" class="game-timer-fill" style="width: 100%;"></div>
+      </div>
+
+      <!-- Màn hình câu hỏi đang chơi -->
+      <div id="game-play-area" style="display: flex; flex-direction: column; gap: 16px; flex: 1;">
+        <div class="game-question-panel">
+          <div class="q-title-row" style="justify-content: center;">
+            <span class="badge badge-teal" id="game-q-badge">Vòng 1 • Câu 1</span>
+            <span class="badge" id="game-orig-badge">Câu gốc #1</span>
+          </div>
+
+          <!-- Khối tư liệu thu gọn được (chỉ hiện ở Vòng Đúng/Sai) -->
+          <div id="game-tf-passage-box" class="game-passage-wrap hidden">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <span class="tf-intro" id="game-tf-intro" style="margin: 0;">Đọc đoạn tư liệu sau đây:</span>
+              <button type="button" id="btn-toggle-passage" class="btn btn-outline btn-sm">Thu gọn tư liệu ▲</button>
+            </div>
+            <div id="game-tf-passage-content" class="tf-passage-box" style="margin-bottom: 0;">
+              <p id="game-tf-passage-text" class="tf-passage"></p>
+              <p id="game-tf-source-text" class="tf-source"></p>
+            </div>
+          </div>
+
+          <p id="game-q-text" class="game-q-text"></p>
+        </div>
+
+        <!-- 4 Ô màu Blooket (MC) -->
+        <div id="game-mc-grid" class="blooket-grid-2x2"></div>
+
+        <!-- 2 Ô ĐÚNG / SAI (TF) -->
+        <div id="game-tf-grid" class="blooket-grid-tf hidden"></div>
+
+        <!-- Phản hồi tức thì (Đúng / Sai + Giải thích + Nút Tiếp) -->
+        <div id="game-feedback-banner" class="feedback-banner hidden">
+          <div class="feedback-head">
+            <h3 id="game-feedback-title" class="feedback-title"></h3>
+            <div class="toolbar-group">
+              <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer;">
+                <input type="checkbox" id="chk-auto-next" />
+                <span>Tự chuyển câu</span>
+              </label>
+              <button type="button" id="btn-game-next" class="btn btn-solid">Tiếp tục →</button>
+            </div>
+          </div>
+          <p id="game-feedback-answer" style="margin: 0 0 6px; font-weight: 700;"></p>
+          <p id="game-feedback-exp" style="margin: 0; font-size: 0.92rem;"></p>
+        </div>
+
+        <!-- Màn hình 3 rương báu (Gold Quest) -->
+        <div id="game-chests-panel" class="chests-panel hidden">
+          <h3 style="margin: 0 0 6px; font-size: 1.35rem; font-weight: 900;">🪙 Chính xác! Chọn 1 trong 3 rương báu</h3>
+          <p id="chests-subtitle" style="margin: 0; color: var(--text-secondary);">Nhấn phím <strong>1, 2, 3</strong> hoặc bấm trực tiếp vào rương!</p>
+          <div id="chests-grid" class="chests-grid"></div>
+          <div id="chests-after-bar" class="hidden" style="margin-top: 18px;">
+            <button type="button" id="btn-chest-continue" class="btn btn-solid btn-lg">Tiếp tục câu kế tiếp →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Màn hình chuyển Vòng 1 -> Vòng 2 -->
+      <div id="game-intermission-panel" class="card podium-card hidden">
+        <div style="font-size: 3rem;">🎯</div>
+        <h2 style="margin: 8px 0; font-size: 1.8rem; font-weight: 900;">Hoàn thành Vòng 1: Trắc nghiệm!</h2>
+        <p id="intermission-stats" style="color: var(--text-secondary); margin-bottom: 20px;"></p>
+        <button type="button" id="btn-start-round2" class="btn btn-solid btn-lg">Bắt đầu Vòng 2: Đúng / Sai →</button>
+      </div>
+
+      <!-- Màn hình kết quả & bục vinh danh cuối game -->
+      <div id="game-results-panel" class="hidden"></div>
+    </section>
+  </main>
+
+  <!-- Modal xác nhận nộp bài (Thi thử) -->
+  <div id="submit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="modal-card">
+      <h2 id="submit-modal-title" style="margin: 0 0 8px; font-size: 1.25rem; font-weight: 800;">Xác nhận nộp bài?</h2>
+      <p id="submit-modal-body" style="margin: 0 0 18px; color: var(--text-secondary); font-size: 0.95rem;"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" id="btn-cancel-submit" class="btn btn-outline">Làm tiếp</button>
+        <button type="button" id="btn-confirm-submit" class="btn btn-solid">Nộp bài & Chấm điểm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="data/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
