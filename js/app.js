@@ -620,7 +620,7 @@
       const mode = urlParams.get('mode') || 'practice';
       const set = urlParams.get('set') || 'both';
       const seed = (urlParams.get('seed') || generateSeedCode()).toUpperCase();
-      const timeLimit = Number(urlParams.get('time') ?? 20);
+      const timeLimit = Number(urlParams.get('time') ?? 60);
       const timerMode = urlParams.get('timer') || 'up';
       const isGameMode = ['classic', 'gold', 'survival'].includes(mode);
 
