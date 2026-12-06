@@ -628,7 +628,7 @@
         mode,
         questionSet: set,
         seed,
-        timeLimit: Number.isNaN(timeLimit) ? 20 : timeLimit,
+        timeLimit: Number.isNaN(timeLimit) ? 60 : timeLimit,
         timerMode,
         playerName: profile.name,
         blookId: profile.blookId,
